@@ -8,6 +8,7 @@ import {
 import { configured, supabase } from './supabase';
 import MemberRegistry from './MemberRegistry';
 import FitpExpiry from './FitpExpiry';
+import EconomicManagement from './economic/EconomicManagement';
 import clubLogo from '../logo-tennis-club-pabillonis.jpeg';
 import clabLogo from '../logo-clabc-solutions.png';
 
@@ -2105,6 +2106,13 @@ async function deleteAdmin(id){
           <ShieldCheck size={18}/> Anagrafica soci
         </button>}
 
+        {isSuperAdmin&&profile?.status==='active'&&<button type="button"
+          className={activeView==='economic'?'nav-active nav-button':'nav-button'}
+          onClick={()=>setActiveView('economic')}
+          style={{height:'auto',minHeight:'42px',boxSizing:'border-box',display:'flex',alignItems:'center',gap:'10px',padding:'8px 12px',fontSize:'14px',lineHeight:1.2,flexWrap:'nowrap'}}>
+          <BookOpen size={18}/> Gestione economica
+        </button>}
+
         {isAdmin&&<button type="button"
           className={activeView==='members'?'nav-active nav-button':'nav-button'}
           onClick={()=>setActiveView('members')} 
@@ -2181,6 +2189,8 @@ async function deleteAdmin(id){
           <span className="avatar large">{profile?.full_name?.[0]||'S'}</span>
         </div>
       </header>
+      {isSuperAdmin&&profile?.status==='active'&&<button type="button" className="tcp-economic-mobile-access" onClick={()=>setActiveView(activeView==='economic'?'bookings':'economic')}>{activeView==='economic'?'Torna alle prenotazioni':'Gestione economica'}</button>}
+
 
       {activeView==='bookings'&&<>
         <section className="welcome-strip">
@@ -2549,6 +2559,8 @@ aria-label={
 </section>}
 
 {activeView==='memberRegistry'&&isSuperAdmin&&<MemberRegistry profile={profile} members={allMembers} onRegistrySaved={refreshMemberProfiles}/>}
+
+{activeView==='economic'&&isSuperAdmin&&profile?.status==='active'&&<EconomicManagement profile={profile}/>}
 
 {activeView==='fitpExpiry'&&(profile?.role === 'member' || isSuperAdmin)&&<FitpExpiry profile={profile}/>}
 
