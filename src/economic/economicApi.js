@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { supabase } from '../supabase';
+import { configured, supabase } from '../supabase';
 
 // Deliberately disabled by default: enable ONLY in an isolated test build.
-export const writesEnabled = import.meta.env.VITE_TCP_ECONOMIC_TEST_WRITES === 'true';
+export const writesEnabled = configured && import.meta.env.VITE_TCP_ECONOMIC_TEST_WRITES === 'true';
 export const romeDate = () => new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 export const romeYear = () => Number(romeDate().slice(0,4));
 export const euro = value => value == null ? '—' : new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(value));

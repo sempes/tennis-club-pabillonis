@@ -3,13 +3,20 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './style.css';
+import { TCP_TEST_URL } from './supabase';
+
+// Identificazione della sola build di collaudo, non della produzione.
+document.title = 'TC Pabillonis - TEST';
+document.documentElement.dataset.tcpBuild = import.meta.env.VITE_TCP_ECONOMIC_TEST_WRITES === 'true'
+  ? 'TCP_TEST_REV200_WRITES_REQUESTED'
+  : 'TCP_TEST_REV200_READ_ONLY';
 
 // --------------------------------------------------
 // CONTROLLO EFFETTIVO DELLA CONNESSIONE INTERNET
 // --------------------------------------------------
 
 const SUPABASE_HEALTH_URL =
-  'https://wzofhptxcbsmqbxujuhp.supabase.co/auth/v1/health';
+  `${TCP_TEST_URL}/auth/v1/health`;
 
 let lastConnectivity = navigator.onLine;
 let checkingConnection = false;

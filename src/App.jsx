@@ -918,26 +918,7 @@ useEffect(() => {
   }
 
   async function sendPasswordRecovery(){
-    setNotice('');
-    const email=loginEmail.trim();
-
-    if(!email){
-      setNotice('Inserisci prima il tuo indirizzo email.');
-      return;
-    }
-
-    setSendingRecovery(true);
-    const {error}=await supabase.auth.resetPasswordForEmail(email,{
-      redirectTo:window.location.origin
-    });
-    setSendingRecovery(false);
-
-    if(error){
-      setNotice('Non è stato possibile inviare l’email: '+error.message);
-      return;
-    }
-
-    setNotice('Se l’indirizzo è registrato, riceverai un’email con il link per scegliere una nuova password. Controlla anche la cartella spam.');
+    setNotice('Recupero password via email disabilitato nell’ambiente TEST.');
   }
 
   async function verifyRecoveryLink(){
@@ -1988,7 +1969,7 @@ async function deleteAdmin(id){
       </div>
 
       <div className="login-card">
-        <span className="eyebrow">AREA RISERVATA AI SOCI</span>
+        <span className="eyebrow">AREA RISERVATA AI SOCI — SOLO TEST</span>
         <h2>Benvenuto<br/>in campo.</h2>
         <p>Accedi con le credenziali fornite dalla segreteria.</p>
 
@@ -3178,7 +3159,7 @@ aria-label={
           </small>
         </div>
 
-        {a.id!==session?.user?.id && a.email?.toLowerCase()!=='andrea.cirronis@tiscali.it'&&(
+        {a.id!==session?.user?.id && a.email?.toLowerCase()!=='tcp-protected@example.invalid'&&(
           <div className="member-actions" style={{
             position:'relative',
             marginLeft:'auto',
@@ -4273,15 +4254,9 @@ function SetupScreen(){
   return <div className="setup-screen">
     <div className="setup-card">
       <Brand/>
-      <span className="eyebrow">CONFIGURAZIONE INIZIALE</span>
+      <span className="eyebrow">CONFIGURAZIONE TEST NON VALIDA</span>
       <h1>Il club sta per<br/><em>scendere in campo.</em></h1>
-      <p>La parte grafica è pronta. Per attivare accessi e prenotazioni condivise occorre collegare il progetto al database Supabase gratuito.</p>
-      <ol>
-        <li>Crea un progetto su Supabase.</li>
-        <li>Esegui lo script <code>supabase/schema.sql</code> nel SQL Editor.</li>
-        <li>Copia URL e chiave anonima nel file <code>.env</code>.</li>
-        <li>Crea il primo utente amministratore e imposta il suo profilo come <code>admin</code>.</li>
-      </ol>
+      <p>Accesso bloccato: configurare esclusivamente URL e Publishable key del progetto TEST nelle variabili della build Preview. Non utilizzare il database di produzione.</p>
       <div className="setup-warning">
         <ShieldCheck/> Non inserire mai la chiave <b>service_role</b> nel sito: deve restare segreta sul server.
       </div>
