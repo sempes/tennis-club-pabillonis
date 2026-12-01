@@ -17,6 +17,8 @@ permissions:
 
 jobs:
   keep-alive:
+    # Non eseguire il keep-alive di produzione da branch di collaudo.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 40
 
