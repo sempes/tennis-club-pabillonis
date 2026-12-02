@@ -32,3 +32,34 @@
 
 .tcp-economic .eco-header select {width:110px;}
 .tcp-economic .eco-kv b {overflow-wrap:anywhere;max-width:100%;}
+
+/* rev203 — exclusively the economic dashboard, not shared controls or other sections. */
+.tcp-economic .eco-home {display:grid;gap:16px;min-width:0;}
+.tcp-economic .eco-home-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.tcp-economic .eco-home-heading p {margin-top:5px;}
+.tcp-economic .eco-home-summary .eco-warning p {margin-top:5px;}
+.tcp-economic .eco-home-summary .eco-warning button {margin-top:10px;}
+.tcp-economic .eco-home-balance {display:grid;gap:8px;padding:20px;border:1px solid #d5e0d4;border-radius:14px;background:#f1f5ee;color:#10251f;min-width:0;}
+.tcp-economic .eco-home-balance>span {font-size:14px;font-weight:600;}
+.tcp-economic .eco-home-balance>strong {font:800 clamp(26px,4vw,36px) Manrope,sans-serif;overflow-wrap:anywhere;}
+.tcp-economic .eco-home-balance>small,.tcp-economic .eco-home-metric small,.tcp-economic .eco-home-link small {font-size:13px;font-weight:400;color:#52675a;line-height:1.45;}
+.tcp-economic .eco-home-grid {display:grid;gap:10px;min-width:0;}
+.tcp-economic .eco-home-grid-two {grid-template-columns:repeat(2,minmax(0,1fr));}
+.tcp-economic .eco-home-grid-four {grid-template-columns:repeat(4,minmax(0,1fr));}
+@media(max-width:1100px){.tcp-economic .eco-home-grid-four {grid-template-columns:repeat(2,minmax(0,1fr));}}
+.tcp-economic .eco-home-balance .eco-home-grid {margin-top:6px;}
+.tcp-economic .eco-home-metric {display:grid;align-content:start;gap:6px;padding:16px;border:1px solid #dfe7dd;border-radius:12px;background:#fff;min-width:0;}
+.tcp-economic .eco-home-metric>span {font-size:14px;color:#52675a;}
+.tcp-economic .eco-home-metric>strong {font:800 clamp(19px,2.4vw,26px) Manrope,sans-serif;overflow-wrap:anywhere;}
+.tcp-economic .eco-home-metric[data-tone='income']>strong {color:#22683f;}
+.tcp-economic .eco-home-metric[data-tone='expense']>strong {color:#a03939;}
+.tcp-economic .eco-home-details .eco-kv {margin-top:12px;}
+.tcp-economic .eco-home-pending {display:grid;gap:8px;min-width:0;padding-top:8px;}
+.tcp-economic .eco-home-pending-row {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e6eae4;}
+.tcp-economic .eco-home-pending>button {justify-self:start;max-width:100%;}
+.tcp-economic button.eco-home-link {display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:84px;padding:14px 16px;text-align:left;background:#f4f7f1;border:1px solid #d5e0d4;border-radius:12px;min-width:0;}
+.tcp-economic .eco-home-link>span:first-child {display:grid;gap:5px;min-width:0;}
+.tcp-economic .eco-home-link>span:last-child {display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;background:#d9ef77;color:#10251f;font-size:25px;line-height:1;}
+.tcp-economic button.eco-home-link:hover {background:#e8f1e3;border-color:#789279;}
+.tcp-economic .eco-home button:focus-visible,.tcp-economic .eco-home summary:focus-visible {outline:3px solid #557b42;outline-offset:3px;}
+@media(max-width:600px){.tcp-economic .eco-home-grid-two,.tcp-economic .eco-home-grid-four {grid-template-columns:minmax(0,1fr);}.tcp-economic .eco-home-balance {padding:14px;}.tcp-economic .eco-home-heading>button {width:100%;}.tcp-economic .eco-home-metric {padding:12px;}.tcp-economic button.eco-home-link {min-height:72px;}}
