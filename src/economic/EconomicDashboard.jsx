@@ -27,7 +27,7 @@ function HomeReport({r,onNavigate}){
     <div className="eco-home-heading"><div><h3>Situazione economica {r.reference_year}</h3><p className="eco-muted">{closed?`Esercizio chiuso · versione ${r.version} · ${dateLabel(r.closed_at)}`:r.provisional?'Esercizio aperto · saldi provvisori':'Esercizio aperto'}</p></div><button type="button" onClick={()=>onNavigate('reports')}>Apri rendiconto</button></div>
     {!r.opening_configured&&<div className="eco-warning"><b>Saldi iniziali non configurati</b><p>I valori sono provvisori: non rappresentano saldi definitivi. Per iniziare, verifica i saldi al 1° gennaio dell’anno di avvio.</p><button type="button" onClick={()=>onNavigate('reports')}>Apri rendiconto e saldi iniziali</button></div>}
     {(!r.pos_reconciled||!r.ledger_integrity)&&<p className="eco-warning" role="alert">{!r.pos_reconciled?'POS non riconciliato. ':''}{!r.ledger_integrity?'Libro contabile non coerente.':''}</p>}
-    <div className="eco-home-balance"><span>Disponibilità{r.provisional||!r.opening_configured?' provvisoria':''} · cassa + banca</span><strong>{euro(r.liquid_total)}</strong><small>Non comprende gli importi POS in attesa di accredito.</small><div className="eco-home-grid eco-home-grid-two"><HomeMetric label="Contanti in cassa" value={r.channels?.cash?.closing}/><HomeMetric label="Conto bancario" value={r.channels?.bank?.closing}/></div></div>
+    <div className="eco-home-balance"><div className="eco-home-balance-total"><span>Disponibilità{r.provisional||!r.opening_configured?' provvisoria':''} · cassa + banca</span><strong>{euro(r.liquid_total)}</strong><small>Non comprende gli importi POS in attesa di accredito.</small></div><div className="eco-home-grid eco-home-grid-two"><HomeMetric label="Contanti in cassa" value={r.channels?.cash?.closing}/><HomeMetric label="Conto bancario" value={r.channels?.bank?.closing}/></div></div>
     <div className="eco-home-grid eco-home-grid-four">
       <HomeMetric label="Entrate nette dell’anno" value={total(r.net_member_receipts,r.other_income)} description="Incassi soci netti + altre entrate" tone="income"/>
       <HomeMetric label="Uscite dell’anno" value={total(r.expenses,r.pos_commissions)} description="Spese + commissioni POS" tone="expense"/>
@@ -35,17 +35,24 @@ function HomeReport({r,onNavigate}){
       <HomeMetric label="POS da accreditare" value={r.channels?.pos_pending?.closing} description="Non ancora disponibile in banca"/>
     </div>
     <details className="eco-home-details"><summary>Dettaglio degli importi</summary><div className="eco-kv"><span>Incassi soci netti</span><b>{euro(r.net_member_receipts)}</b><span>Altre entrate</span><b>{euro(r.other_income)}</b><span>Spese (escluse commissioni POS)</span><b>{euro(r.expenses)}</b><span>Commissioni POS</span><b>{euro(r.pos_commissions)}</b></div></details>
-    <section className="eco-home-pending" aria-label="Operazioni in attesa"><h3>Da verificare</h3><p className="eco-muted">{closed?'Dati dello storico di chiusura.':'Pendenze rilevanti per l’esercizio selezionato.'}</p><div className="eco-home-pending-row"><span>Pagamenti POS in attesa</span><b>{r.pending_pos??'—'}</b></div><div className="eco-home-pending-row"><span>Rimborsi in attesa</span><b>{r.pending_refunds??'—'}</b></div><button type="button" onClick={()=>onNavigate('payments')}>Apri pagamenti, rimborsi e POS</button></section>
+
   </>;
+}
+function HomePending({r,onNavigate}){
+  const closed=r.status==='closed';
+  return (
+    <section className="eco-panel eco-home-pending" aria-label="Operazioni in attesa"><h3>Da verificare</h3><p className="eco-muted">{closed?'Dati dello storico di chiusura.':'Pendenze rilevanti per l’esercizio selezionato.'}</p><div className="eco-home-pending-grid"><div className="eco-home-pending-row"><span>Pagamenti POS in attesa</span><b>{r.pending_pos??'—'}</b></div><div className="eco-home-pending-row"><span>Rimborsi in attesa</span><b>{r.pending_refunds??'—'}</b></div></div><button type="button" onClick={()=>onNavigate('payments')}>Apri pagamenti, rimborsi e POS</button></section>
+  );
 }
 export default function EconomicDashboard({year,report,onNavigate}){
   return <div className="eco-home">
-    <section className="eco-panel eco-home-actions"><h3>Operazioni rapide</h3><p className="eco-muted">Scegli cosa vuoi fare. Si aprirà la sezione dedicata; nessun dato viene registrato da questi pulsanti.</p><div className="eco-home-grid eco-home-grid-two">
+    <section className="eco-panel eco-home-summary" aria-label="Riepilogo economico"><Load state={report}>{r=>r?.reference_year===year?<HomeReport r={r} onNavigate={onNavigate}/>:<p role="status">Caricamento dell’anno selezionato…</p>}</Load></section>
+    <section className="eco-panel eco-home-actions"><h3>Operazioni rapide</h3><p className="eco-muted">Apri una sezione senza registrare dati.</p><div className="eco-home-grid eco-home-action-grid">
       <HomeLink title="Assegna quota a un socio" description="Calcola e consulta le quote" target="fees" onNavigate={onNavigate}/>
       <HomeLink title="Registra pagamento socio" description="Incassi e ricevute" target="payments" onNavigate={onNavigate}/>
       <HomeLink title="Registra entrata o spesa" description="Entrate, uscite e trasferimenti" target="transactions" onNavigate={onNavigate}/>
       <HomeLink title="Gestisci le tariffe" description="Importi e regole delle quote" target="tariffs" onNavigate={onNavigate}/>
     </div></section>
-    <section className="eco-panel eco-home-summary" aria-label="Riepilogo economico"><Load state={report}>{r=>r?.reference_year===year?<HomeReport r={r} onNavigate={onNavigate}/>:<p role="status">Caricamento dell’anno selezionato…</p>}</Load></section>
+    {!report.loading&&!report.error&&report.data?.reference_year===year&&<HomePending r={report.data} onNavigate={onNavigate}/>}
   </div>;
 }

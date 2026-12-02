@@ -63,3 +63,39 @@
 .tcp-economic button.eco-home-link:hover {background:#e8f1e3;border-color:#789279;}
 .tcp-economic .eco-home button:focus-visible,.tcp-economic .eco-home summary:focus-visible {outline:3px solid #557b42;outline-offset:3px;}
 @media(max-width:600px){.tcp-economic .eco-home-grid-two,.tcp-economic .eco-home-grid-four {grid-template-columns:minmax(0,1fr);}.tcp-economic .eco-home-balance {padding:14px;}.tcp-economic .eco-home-heading>button {width:100%;}.tcp-economic .eco-home-metric {padding:12px;}.tcp-economic button.eco-home-link {min-height:72px;}}
+
+/* rev205 — compact dashboard only. Shared controls and other tabs unchanged. */
+.tcp-economic .eco-home {gap:10px;}
+.tcp-economic .eco-home>.eco-panel {padding:14px;gap:8px;}
+.tcp-economic .eco-home-heading {align-items:center;gap:8px;}
+.tcp-economic .eco-home-heading p {margin-top:3px;}
+.tcp-economic .eco-home-summary .eco-warning {padding:9px 12px;}
+.tcp-economic .eco-home-summary .eco-warning p {margin-top:3px;}
+.tcp-economic .eco-home-summary .eco-warning button {margin-top:5px;min-height:36px;padding:6px 10px;}
+.tcp-economic .eco-home-balance {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:12px;padding:12px;}
+.tcp-economic .eco-home-balance-total {display:grid;gap:4px;min-width:0;}
+.tcp-economic .eco-home-balance-total>span {font-size:14px;font-weight:600;}
+.tcp-economic .eco-home-balance-total>strong {font:800 clamp(24px,3vw,32px) Manrope,sans-serif;overflow-wrap:anywhere;}
+.tcp-economic .eco-home-balance-total>small {font-size:13px;font-weight:400;color:#52675a;line-height:1.35;}
+.tcp-economic .eco-home-balance .eco-home-grid {margin-top:0;}
+.tcp-economic .eco-home-grid {gap:8px;}
+.tcp-economic .eco-home-metric {gap:4px;padding:10px 12px;}
+.tcp-economic .eco-home-metric>strong {font-size:clamp(18px,2.1vw,24px);}
+.tcp-economic .eco-home-metric small,.tcp-economic .eco-home-link small {line-height:1.3;}
+.tcp-economic .eco-home-details {padding:8px 10px;}
+.tcp-economic .eco-home-details .eco-kv {margin-top:8px;}
+.tcp-economic .eco-home-action-grid {grid-template-columns:repeat(4,minmax(0,1fr));}
+.tcp-economic button.eco-home-link {min-height:54px;padding:9px 11px;gap:8px;background:#e7f2ce;border-radius:9px;}
+.tcp-economic .eco-home-link>span:first-child {gap:3px;overflow-wrap:anywhere;}
+.tcp-economic .eco-home-link>span:last-child {width:24px;height:24px;font-size:21px;border-radius:6px;}
+.tcp-economic .eco-home-pending-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;}
+.tcp-economic .eco-home-pending-row {padding:6px 0;gap:8px;}
+@media(max-width:1250px){.tcp-economic .eco-home-action-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:900px){.tcp-economic .eco-home-balance {grid-template-columns:minmax(0,1fr);}}
+@media(max-width:600px){
+ .tcp-economic .eco-home>.eco-panel {padding:12px;}
+ .tcp-economic .eco-home-grid-two,.tcp-economic .eco-home-grid-four,.tcp-economic .eco-home-action-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));}
+ .tcp-economic .eco-home-pending-grid {grid-template-columns:minmax(0,1fr);}
+ .tcp-economic .eco-home-metric {padding:10px;}
+ .tcp-economic button.eco-home-link {min-height:54px;}
+}
