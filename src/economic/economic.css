@@ -99,3 +99,25 @@
  .tcp-economic .eco-home-metric {padding:10px;}
  .tcp-economic button.eco-home-link {min-height:54px;}
 }
+
+/* rev207: exclusively the tariff page and its native dialog. */
+.tcp-economic .eco-tariff-page {display:grid;gap:10px;min-width:0;}
+.tcp-economic .eco-tariff-page>.eco-panel {padding:14px;gap:10px;}
+.tcp-economic .eco-tariff-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.tcp-economic .eco-tariff-heading>p {flex:1 1 200px;}
+.tcp-economic .eco-tariff-heading>button {min-height:44px;}
+.tcp-economic .eco-tariff-advanced {background:#fff;border-radius:12px;padding:14px;min-width:0;}
+.tcp-economic .eco-tariff-advanced[open]>p,.tcp-economic .eco-tariff-advanced[open]>.eco-panel {margin-top:10px;}
+.tcp-economic .eco-tariff-advanced>.eco-panel {padding:12px;gap:8px;}
+.tcp-economic .eco-tariff-advanced>summary {min-height:32px;line-height:32px;}
+.tcp-economic .eco-tariff-dialog {box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(680px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;border:1px solid #d5e0d4;border-radius:14px;padding:20px;background:#fff;color:#17241f;box-shadow:0 12px 48px #10251f33;}
+.tcp-economic .eco-tariff-dialog::backdrop {background:#10251f99;}
+.tcp-economic .eco-tariff-dialog-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}
+.tcp-economic .eco-tariff-dialog-heading h3 {margin:4px 0 0;font:800 21px Manrope,sans-serif;}
+.tcp-economic .eco-tariff-dialog-heading>button {min-width:44px;min-height:44px;font-size:23px;line-height:1;}
+.tcp-economic .eco-tariff-dialog>.eco-warning {margin-bottom:10px;}
+.tcp-economic .eco-tariff-dialog .eco-fields {grid-template-columns:repeat(2,minmax(0,1fr));}
+.tcp-economic .eco-tariff-footer {display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:4px;}
+.tcp-economic .eco-tariff-footer button {min-height:44px;}
+.tcp-economic .eco-tariff-page button:focus-visible,.tcp-economic .eco-tariff-page summary:focus-visible {outline:3px solid #557b42;outline-offset:2px;}
+@media(max-width:600px){.tcp-economic .eco-tariff-dialog {padding:14px;}.tcp-economic .eco-tariff-dialog .eco-fields {grid-template-columns:minmax(0,1fr);}.tcp-economic .eco-tariff-heading>button {width:100%;}.tcp-economic .eco-tariff-footer button {flex:1 1 120px;}}
