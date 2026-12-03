@@ -121,3 +121,17 @@
 .tcp-economic .eco-tariff-footer button {min-height:44px;}
 .tcp-economic .eco-tariff-page button:focus-visible,.tcp-economic .eco-tariff-page summary:focus-visible {outline:3px solid #557b42;outline-offset:2px;}
 @media(max-width:600px){.tcp-economic .eco-tariff-dialog {padding:14px;}.tcp-economic .eco-tariff-dialog .eco-fields {grid-template-columns:minmax(0,1fr);}.tcp-economic .eco-tariff-heading>button {width:100%;}.tcp-economic .eco-tariff-footer button {flex:1 1 120px;}}
+
+/* rev268: contrasto cromatico dei soli pulsanti secondari della Gestione economica. */
+.tcp-economic button:not(:where(.eco-primary,[aria-current='page'],.eco-home-link)) {
+ background:#e4efdf;
+ border-color:#b2c7a9;
+ color:#102820;
+}
+.tcp-economic button:not(:where(.eco-primary,[aria-current='page'],.eco-home-link)):enabled:hover {
+ background:#d3e4cb;
+}
+.tcp-economic button:not(:where(.eco-primary,[aria-current='page'],.eco-home-link)):disabled {
+ background:#f0f2ef;
+ color:#919991;
+}
