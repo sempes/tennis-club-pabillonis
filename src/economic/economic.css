@@ -135,3 +135,19 @@
  background:#f0f2ef;
  color:#919991;
 }
+
+/* rev274: impaginazione della sola tabella Quote assegnate. */
+.tcp-economic .eco-assigned-fees {min-width:0;max-width:100%;}
+.tcp-economic .eco-assigned-fees table {table-layout:fixed;width:100%;min-width:760px;}
+.tcp-economic .eco-assigned-fees th,.tcp-economic .eco-assigned-fees td {box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;padding:8px 6px;}
+.tcp-economic .eco-assigned-fees th:nth-child(1) {width:14%;}
+.tcp-economic .eco-assigned-fees th:nth-child(2) {width:17%;}
+.tcp-economic .eco-assigned-fees th:nth-child(3) {width:9%;}
+.tcp-economic .eco-assigned-fees th:nth-child(4) {width:11%;}
+.tcp-economic .eco-assigned-fees th:nth-child(5) {width:13%;}
+.tcp-economic .eco-assigned-fees th:nth-child(6) {width:11%;}
+.tcp-economic .eco-assigned-fees th:nth-child(7) {width:12%;}
+.tcp-economic .eco-assigned-fees th:last-child,.tcp-economic .eco-assigned-fees td:last-child {position:sticky;right:0;text-align:right;}
+.tcp-economic .eco-assigned-fees th:last-child {background:#f4f6f2;}
+.tcp-economic .eco-assigned-fees td:last-child {background:#fff;}
+.tcp-economic .eco-assigned-fees td:last-child button {white-space:nowrap;}

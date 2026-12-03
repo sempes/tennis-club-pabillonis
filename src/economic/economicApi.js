@@ -9,7 +9,7 @@ export const euro = value => value == null ? '—' : new Intl.NumberFormat('it-I
 export const dateLabel = value => !value ? '—' : /^\d{4}-\d\d-\d\d$/.test(value) ? value.split('-').reverse().join('/') : new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',dateStyle:'short',timeStyle:'short'}).format(new Date(value));
 export const channels = {cash:'Cassa',bank:'Banca',pos_pending:'POS in attesa'};
 export const methods = {cash:'Contanti',bank_transfer:'Bonifico',pos:'POS'};
-export const statuses = {due:'Da pagare',overdue:'Scaduta',partially_paid:'Parziale',paid:'Pagata',waived:'Esente',free:'Gratuita',cancelled:'Annullata',pending:'In attesa',completed:'Completato',settled:'Accreditato',pending_settlement:'In attesa di accredito',not_applicable:'Non applicabile'};
+export const statuses = {due:'Da pagare',overdue:'Pagamento scaduto',partially_paid:'Parziale',paid:'Pagata',waived:'Esente',free:'Gratuita',cancelled:'Annullata',pending:'In attesa',completed:'Completato',settled:'Accreditato',pending_settlement:'In attesa di accredito',not_applicable:'Non applicabile'};
 export const feeTypes = {annual:'Annuale',enrollment:'Iscrizione',course:'Corso',tournament:'Torneo',family:'Famiglia',other:'Altro'};
 export const optional = s => String(s ?? '').trim() || null;
 export function money(value, {negative=false, zero=false}={}) {
