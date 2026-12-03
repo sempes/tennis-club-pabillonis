@@ -33,13 +33,20 @@ function proportionalSuggestion(context,renewalMonth,baseChoice){
  const cents=Math.round(Number(raw)*100);
  if(!Number.isSafeInteger(cents)||cents<=0||cents>999999999999)return null;
  const months=13-month;
- // Importi in centesimi interi; arrotondamento finale half-up, senza arrotondare la rata mensile.
- const finalCents=Math.floor((cents*months+6)/12);
- if(finalCents>=cents)return null;
+ // rev252: arrotondamento diretto all'euro (half-up), senza doppio arrotondamento.
+ const numerator=cents*months;
+ const calculatedCents=Math.floor((numerator+6)/12); // solo visualizzazione ai centesimi
+ const finalCents=Math.floor((numerator+600)/1200)*100;
+ // Nessun suggerimento automatico che azzeri la quota o non produca una riduzione.
+ if(finalCents<=0||finalCents>=cents)return null;
+ const rounded=numerator!==finalCents*12;
+ // Mostra più precisione solo se i centesimi nascondono il lato della soglia o la variazione.
+ const needsPrecision=rounded&&(calculatedCents===finalCents||Math.floor((calculatedCents+50)/100)*100!==finalCents);
+ const calculatedLabel=needsPrecision?new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:4}).format(numerator/1200):euro(calculatedCents/100);
  const source=context.kind==='first'?`prima iscrizione del ${dateLabel(context.date)}`:`rinnovo effettivo dichiarato: ${renewalMonths[month-1]} ${context.year}`;
  const applied_amount=(finalCents/100).toFixed(2);
- const reason=`Riduzione proporzionale – ${source}; ${months}/12 mesi; quota base ${euro(cents/100)} → ${euro(finalCents/100)}.`;
- return {id:baseChoice.tariff_id,months,month,original:cents/100,amount:finalCents/100,discount:(cents-finalCents)/100,applied_amount,reason};
+ const reason=rounded?`Riduzione proporzionale – ${source}; ${months}/12 mesi; quota base ${euro(cents/100)}; quota proporzionale ${calculatedLabel}, arrotondata all'euro intero a ${euro(finalCents/100)}.`:`Riduzione proporzionale – ${source}; ${months}/12 mesi; quota base ${euro(cents/100)} → ${euro(finalCents/100)}.`;
+ return {id:baseChoice.tariff_id,months,month,original:cents/100,calculated:calculatedCents/100,calculatedLabel,rounded,amount:finalCents/100,discount:(cents-finalCents)/100,applied_amount,reason};
 }
 function Assignment({year,members,canWrite,refresh}){
  const [member,setMember]=useState('');const [base,setBase]=useState('');const [opts,setOpts]=useState([]);const [reductions,setReductions]=useState({});const [plan,setPlan]=useState(null);const [review,setReview]=useState(null);const [why,setWhy]=useState('');
@@ -115,7 +122,8 @@ function Assignment({year,members,canWrite,refresh}){
      <p className="eco-muted">Indica il mese del rinnovo o della riattivazione, anche se registrato in un altro mese. Non modifica il termine di pagamento.</p>
     </>}
     {suggestion?<>
-     <div className="eco-kv"><span>Mesi conteggiati</span><b>{suggestion.months} su 12</b><span>Quota base intera</span><b>{euro(suggestion.original)}</b><span>Riduzione suggerita</span><b>{euro(suggestion.discount)}</b><span>Quota base proporzionale</span><b>{euro(suggestion.amount)}</b></div>
+     <div className="eco-kv"><span>Mesi conteggiati</span><b>{suggestion.months} su 12</b><span>Quota base intera</span><b>{euro(suggestion.original)}</b>{suggestion.rounded&&<><span>Quota proporzionale calcolata</span><b>{suggestion.calculatedLabel}</b></>}<span>Riduzione suggerita</span><b>{euro(suggestion.discount)}</b><span>Quota base proporzionale suggerita</span><b>{euro(suggestion.amount)}</b></div>
+     {suggestion.rounded&&<p className="eco-muted">Importo arrotondato all'euro intero più vicino.</p>}
      <button type="button" disabled={action.busy||!currentPlan.components?.some(c=>c.tariff_id===suggestion.id&&c.classification==='base')} onClick={applySuggestion}>Applica quota proporzionale suggerita</button>
      <p className="eco-muted">La scelta è facoltativa. L’applicazione compila la riduzione della sola quota base; puoi modificarla o deselezionarla. Ricalcola l’anteprima prima di confermare. I supplementi non vengono proporzionati.</p>
     </>:<p className="eco-muted">Nessuna riduzione proporzionale disponibile per la selezione corrente. Le agevolazioni manuali restano disponibili.</p>}
